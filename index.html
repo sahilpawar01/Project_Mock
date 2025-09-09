@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Farmer Assistant - UI Mockup</title>
+<style>
+  /* Reset + base */
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+  body { background: #f5f7fa; color: #333; }
+
+  /* Container */
+  .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+  /* Header */
+  header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+  header h1 { font-size: 2rem; color: #2c3e50; }
+  header nav a { margin-left: 20px; color: #3498db; text-decoration: none; font-weight: 500; }
+  header nav a:hover { text-decoration: underline; }
+
+  /* Card */
+  .card { background: #fff; border-radius: 15px; padding: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.08); margin-bottom: 30px; }
+
+  /* Upload section */
+  .upload-section input[type="file"] { display: block; margin-top: 10px; }
+  .upload-section img { max-width: 200px; margin-top: 15px; border-radius: 10px; }
+  .upload-section input[type="text"] { padding: 8px; border-radius: 8px; border: 1px solid #ccc; width: 200px; margin-right: 10px; }
+  .upload-section button { background: #27ae60; color: #fff; padding: 8px 15px; border: none; border-radius: 8px; cursor: pointer; }
+  .upload-section button:hover { background: #2ecc71; }
+
+  /* Result section */
+  .result { display: flex; flex-wrap: wrap; gap: 20px; }
+  .result .disease, .result .treatments { flex: 1 1 45%; }
+  .result h2 { font-size: 1.5rem; margin-bottom: 10px; color: #e74c3c; }
+  .treatment-item { background: #ecf0f1; padding: 10px; border-radius: 10px; margin-bottom: 10px; }
+  .treatment-item p { font-size: 0.9rem; }
+
+  /* Plan/Calendar */
+  .plan { margin-top: 20px; }
+  .plan h2 { font-size: 1.5rem; margin-bottom: 10px; color: #34495e; }
+  .plan-item { display: flex; justify-content: space-between; background: #fff; padding: 12px; border-radius: 10px; box-shadow: 0 5px 10px rgba(0,0,0,0.05); margin-bottom: 10px; }
+  .plan-item span { font-size: 0.9rem; color: #7f8c8d; }
+
+  /* Buttons */
+  .button { padding: 8px 12px; border-radius: 8px; border: none; cursor: pointer; font-weight: 500; }
+  .button-primary { background: #3498db; color: #fff; }
+  .button-primary:hover { background: #2980b9; }
+  .button-secondary { background: #2ecc71; color: #fff; }
+  .button-secondary:hover { background: #27ae60; }
+
+  /* Footer */
+  footer { text-align: center; margin-top: 50px; color: #95a5a6; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>AI Farmer Assistant</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Leaf Analysis</a>
+      <a href="#">Calendar</a>
+      <a href="#">Reports</a>
+    </nav>
+  </header>
+
+  <!-- Upload Section -->
+  <div class="card upload-section">
+    <h2>Upload Crop/Leaf Image</h2>
+    <input type="text" placeholder="Crop Name (e.g., Pomegranate)">
+    <input type="file" accept="image/*">
+    <img src="https://via.placeholder.com/200x200?text=Preview" alt="preview">
+    <br>
+    <button>Analyze</button>
+  </div>
+
+  <!-- Result Section -->
+  <div class="card result">
+    <div class="disease">
+      <h2>Disease Detected: Leaf Blight</h2>
+      <p>Confidence: 87%</p>
+      <img src="https://via.placeholder.com/200x150?text=Leaf+Image" alt="disease image">
+    </div>
+    <div class="treatments">
+      <h2>Recommended Treatments</h2>
+      <div class="treatment-item">
+        <p><strong>Neem Oil</strong></p>
+        <p>Dosage: 5 ml per liter</p>
+        <p>Apply weekly for 3 weeks.</p>
+      </div>
+      <div class="treatment-item">
+        <p><strong>Fungicide X</strong></p>
+        <p>Dosage: 2 ml per liter</p>
+        <p>Spray carefully; avoid direct sun.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Plan/Calendar Section -->
+  <div class="card plan">
+    <h2>Plan / Calendar</h2>
+    <div class="plan-item">
+      <div>
+        <strong>Prune affected leaves</strong>
+        <p>Remove infected leaves and burn/dispose properly.</p>
+      </div>
+      <span>Sep 9, 2025</span>
+    </div>
+    <div class="plan-item">
+      <div>
+        <strong>Apply Fungicide X</strong>
+        <p>Follow recommended dosage.</p>
+      </div>
+      <span>Sep 12, 2025</span>
+    </div>
+    <div class="plan-item">
+      <div>
+        <strong>Apply Neem Oil</strong>
+        <p>Repeat weekly for 3 weeks.</p>
+      </div>
+      <span>Sep 16, 2025</span>
+    </div>
+    <button class="button button-primary">Export Plan / Add to Google Calendar</button>
+  </div>
+
+  <footer>
+    &copy; 2025 AI Farmer Assistant. All rights reserved.
+  </footer>
+</div>
+</body>
+</html>
