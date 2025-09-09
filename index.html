@@ -1,131 +1,264 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Farmer Assistant - UI Mockup</title>
-<style>
-  /* Reset + base */
-  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-  body { background: #f5f7fa; color: #333; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Farmer Assistant - UI Mockup</title>
+  <style>
+    /* Reset + Base */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: #f8fafc; color: #1f2937; line-height: 1.6; }
 
-  /* Container */
-  .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+    /* Container */
+    .container { max-width: 1280px; margin: 0 auto; padding: 1.5rem; }
 
-  /* Header */
-  header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
-  header h1 { font-size: 2rem; color: #2c3e50; }
-  header nav a { margin-left: 20px; color: #3498db; text-decoration: none; font-weight: 500; }
-  header nav a:hover { text-decoration: underline; }
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid #e5e7eb;
+      margin-bottom: 2rem;
+    }
+    header h1 {
+      font-size: 1.875rem;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+    header nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+    header nav a {
+      color: #4b5563;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: color 0.2s;
+    }
+    header nav a:hover {
+      color: #1e3a8a;
+    }
 
-  /* Card */
-  .card { background: #fff; border-radius: 15px; padding: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.08); margin-bottom: 30px; }
+    /* Card */
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      margin-bottom: 1.5rem;
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+    }
 
-  /* Upload section */
-  .upload-section input[type="file"] { display: block; margin-top: 10px; }
-  .upload-section img { max-width: 200px; margin-top: 15px; border-radius: 10px; }
-  .upload-section input[type="text"] { padding: 8px; border-radius: 8px; border: 1px solid #ccc; width: 200px; margin-right: 10px; }
-  .upload-section button { background: #27ae60; color: #fff; padding: 8px 15px; border: none; border-radius: 8px; cursor: pointer; }
-  .upload-section button:hover { background: #2ecc71; }
+    /* Input Section */
+    .input-section {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .input-section input[type="text"] {
+      flex: 1;
+      padding: 0.75rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .input-section input[type="text"]:focus {
+      border-color: #1e3a8a;
+    }
+    .input-section button {
+      background: #1e3a8a;
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .input-section button:hover {
+      background: #1e40af;
+    }
 
-  /* Result section */
-  .result { display: flex; flex-wrap: wrap; gap: 20px; }
-  .result .disease, .result .treatments { flex: 1 1 45%; }
-  .result h2 { font-size: 1.5rem; margin-bottom: 10px; color: #e74c3c; }
-  .treatment-item { background: #ecf0f1; padding: 10px; border-radius: 10px; margin-bottom: 10px; }
-  .treatment-item p { font-size: 0.9rem; }
+    /* Result Section */
+    .result {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .result h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #b91c1c;
+      margin-bottom: 0.75rem;
+    }
+    .result p {
+      font-size: 0.875rem;
+      color: #4b5563;
+    }
+    .result img {
+      max-width: 100%;
+      border-radius: 8px;
+      margin-top: 0.75rem;
+    }
+    .treatment-item {
+      background: #f1f5f9;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 0.75rem;
+    }
+    .treatment-item p {
+      font-size: 0.875rem;
+      color: #374151;
+    }
 
-  /* Plan/Calendar */
-  .plan { margin-top: 20px; }
-  .plan h2 { font-size: 1.5rem; margin-bottom: 10px; color: #34495e; }
-  .plan-item { display: flex; justify-content: space-between; background: #fff; padding: 12px; border-radius: 10px; box-shadow: 0 5px 10px rgba(0,0,0,0.05); margin-bottom: 10px; }
-  .plan-item span { font-size: 0.9rem; color: #7f8c8d; }
+    /* Plan Section */
+    .plan h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #1e3a8a;
+      margin-bottom: 0.75rem;
+    }
+    .plan-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f1f5f9;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 0.75rem;
+    }
+    .plan-item div p {
+      font-size: 0.875rem;
+      color: #4b5563;
+    }
+    .plan-item span {
+      font-size: 0.875rem;
+      color: #6b7280;
+    }
+    .plan button {
+      display: block;
+      width: 100%;
+      background: #22c55e;
+      color: #fff;
+      padding: 0.75rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .plan button:hover {
+      background: #16a34a;
+    }
 
-  /* Buttons */
-  .button { padding: 8px 12px; border-radius: 8px; border: none; cursor: pointer; font-weight: 500; }
-  .button-primary { background: #3498db; color: #fff; }
-  .button-primary:hover { background: #2980b9; }
-  .button-secondary { background: #2ecc71; color: #fff; }
-  .button-secondary:hover { background: #27ae60; }
+    /* Footer */
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding: 1rem 0;
+      color: #6b7280;
+      font-size: 0.875rem;
+      border-top: 1px solid #e5e7eb;
+    }
 
-  /* Footer */
-  footer { text-align: center; margin-top: 50px; color: #95a5a6; font-size: 0.9rem; }
-</style>
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .container { padding: 1rem; }
+      header { flex-direction: column; gap: 1rem; }
+      header nav { flex-direction: column; gap: 0.5rem; }
+      .result { grid-template-columns: 1fr; }
+      .input-section { flex-direction: column; }
+      .input-section input[type="text"], .input-section button { width: 100%; }
+    }
+
+    @media (max-width: 480px) {
+      header h1 { font-size: 1.5rem; }
+      .card { padding: 1rem; }
+      .result h2, .plan h2 { font-size: 1.125rem; }
+    }
+  </style>
 </head>
 <body>
-<div class="container">
-  <header>
-    <h1>AI Farmer Assistant</h1>
-    <nav>
-      <a href="#">Home</a>
-      <a href="#">Leaf Analysis</a>
-      <a href="#">Calendar</a>
-      <a href="#">Reports</a>
-    </nav>
-  </header>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <h1>AI Farmer Assistant</h1>
+      <nav>
+        <a href="#">Home</a>
+        <a href="#">Leaf Analysis</a>
+        <a href="#">Calendar</a>
+        <a href="#">Reports</a>
+      </nav>
+    </header>
 
-  <!-- Upload Section -->
-  <div class="card upload-section">
-    <h2>Upload Crop/Leaf Image</h2>
-    <input type="text" placeholder="Crop Name (e.g., Pomegranate)">
-    <input type="file" accept="image/*">
-    <img src="https://via.placeholder.com/200x200?text=Preview" alt="preview">
-    <br>
-    <button>Analyze</button>
+    <!-- Input Section -->
+    <div class="card input-section">
+      <h2>Analyze Crop</h2>
+      <input type="text" placeholder="Enter Crop Name (e.g., Pomegranate)">
+      <button>Analyze</button>
+    </div>
+
+    <!-- Result Section -->
+    <div class="card result">
+      <div class="disease">
+        <h2>Disease Detected: Leaf Blight</h2>
+        <p>Confidence: 87%</p>
+        <img src="https://via.placeholder.com/300x200?text=Leaf+Image" alt="disease image">
+      </div>
+      <div class="treatments">
+        <h2>Recommended Treatments</h2>
+        <div class="treatment-item">
+          <p><strong>Neem Oil</strong></p>
+          <p>Dosage: 5 ml per liter</p>
+          <p>Apply weekly for 3 weeks.</p>
+        </div>
+        <div class="treatment-item">
+          <p><strong>Fungicide X</strong></p>
+          <p>Dosage: 2 ml per liter</p>
+          <p>Spray carefully; avoid direct sun.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Plan Section -->
+    <div class="card plan">
+      <h2>Treatment Plan</h2>
+      <div class="plan-item">
+        <div>
+          <strong>Prune affected leaves</strong>
+          <p>Remove infected leaves and dispose properly.</p>
+        </div>
+        <span>Sep 9, 2025</span>
+      </div>
+      <div class="plan-item">
+        <div>
+          <strong>Apply Fungicide X</strong>
+          <p>Follow recommended dosage.</p>
+        </div>
+        <span>Sep 12, 2025</span>
+      </div>
+      <div class="plan-item">
+        <div>
+          <strong>Apply Neem Oil</strong>
+          <p>Repeat weekly for 3 weeks.</p>
+        </div>
+        <span>Sep 16, 2025</span>
+      </div>
+      <button>Export Plan / Add to Calendar</button>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      &copy; 2025 AI Farmer Assistant. All rights reserved.
+    </footer>
   </div>
-
-  <!-- Result Section -->
-  <div class="card result">
-    <div class="disease">
-      <h2>Disease Detected: Leaf Blight</h2>
-      <p>Confidence: 87%</p>
-      <img src="https://via.placeholder.com/200x150?text=Leaf+Image" alt="disease image">
-    </div>
-    <div class="treatments">
-      <h2>Recommended Treatments</h2>
-      <div class="treatment-item">
-        <p><strong>Neem Oil</strong></p>
-        <p>Dosage: 5 ml per liter</p>
-        <p>Apply weekly for 3 weeks.</p>
-      </div>
-      <div class="treatment-item">
-        <p><strong>Fungicide X</strong></p>
-        <p>Dosage: 2 ml per liter</p>
-        <p>Spray carefully; avoid direct sun.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Plan/Calendar Section -->
-  <div class="card plan">
-    <h2>Plan / Calendar</h2>
-    <div class="plan-item">
-      <div>
-        <strong>Prune affected leaves</strong>
-        <p>Remove infected leaves and burn/dispose properly.</p>
-      </div>
-      <span>Sep 9, 2025</span>
-    </div>
-    <div class="plan-item">
-      <div>
-        <strong>Apply Fungicide X</strong>
-        <p>Follow recommended dosage.</p>
-      </div>
-      <span>Sep 12, 2025</span>
-    </div>
-    <div class="plan-item">
-      <div>
-        <strong>Apply Neem Oil</strong>
-        <p>Repeat weekly for 3 weeks.</p>
-      </div>
-      <span>Sep 16, 2025</span>
-    </div>
-    <button class="button button-primary">Export Plan / Add to Google Calendar</button>
-  </div>
-
-  <footer>
-    &copy; 2025 AI Farmer Assistant. All rights reserved.
-  </footer>
-</div>
 </body>
 </html>
